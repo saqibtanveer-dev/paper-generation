@@ -7,7 +7,7 @@ export function useLocalStorage<T>({
 }: {
   key: string;
   initialValue: T;
-  validate: (value: unknown) => value is T;
+  validate?: (value: unknown) => value is T;
 }) {
   const [state, setState] = useState<T>(() => {
     try {
@@ -15,7 +15,7 @@ export function useLocalStorage<T>({
       if (rawData === null) return initialValue;
 
       const parsed: unknown = JSON.parse(rawData);
-      if (validate(parsed)) return parsed;
+      if (!validate || validate(parsed)) return parsed as T;
 
       console.warn(`Ignoring invalid localStorage data for "${key}"`);
     } catch (error) {
@@ -26,6 +26,9 @@ export function useLocalStorage<T>({
   });
 
   useEffect(() => {
+    // console.log("going to store: ", initialValue)
+    // window.localStorage.setItem(key, JSON.stringify(initialValue))
+    // console.log("we stored: ", initialValue)
     try {
       const serialized = JSON.stringify(state);
       if (serialized === undefined) {

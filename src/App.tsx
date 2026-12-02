@@ -1,14 +1,12 @@
 import './App.css'
-import QuestionsProvider from './providers/questions.provider'
 import RenderMyDoc from './components/render-my-doc'
-import QuestionsFrom from './components/questions-form'
 import { useState } from 'react'
-import QuestionsForm from './components/questions-form'
-import MetaDataContext from './context/metadata'
-import MetaDataProvider from './providers/metadata.provider'
+import PaperProvider from './providers/paper.provider'
+import InsertForm from './components/insert-form'
+
 
 function App() {
-  const [tab, setTab] = useState("preview")
+  const [tab, setTab] = useState("form")
 
   function changeTab(){
     setTab((pre) => {
@@ -17,8 +15,7 @@ function App() {
   }
 
   return (
-    <MetaDataProvider>
-    <QuestionsProvider>
+    <PaperProvider>
       <main className="flex min-h-screen w-full flex-col items-center justify-center gap-2.5">
 
         {/* switch b/w form and preview */}
@@ -28,12 +25,11 @@ function App() {
         </div>
 
         {
-          tab === "form" ? <QuestionsForm /> : <RenderMyDoc />
+          tab === "form" ? <InsertForm /> : <RenderMyDoc />
         }
 
       </main>
-    </QuestionsProvider>
-    </MetaDataProvider>
+    </PaperProvider>
   )
 }
 
