@@ -14,11 +14,18 @@ function isPaperQuestion(value: unknown): boolean {
     return false;
   }
 
-  return (
+  const validOptions =
     !("options" in value) ||
     (Array.isArray(value.options) &&
-      value.options.every((option) => typeof option === "string"))
-  );
+      value.options.every((option) => typeof option === "string"));
+  const validAlternatives =
+    !("alternatives" in value) ||
+    (Array.isArray(value.alternatives) &&
+      value.alternatives.every(
+        (alternative) => typeof alternative === "string",
+      ));
+
+  return validOptions && validAlternatives;
 }
 
 function isParaphraseStanzaQuestion(value: unknown): boolean {

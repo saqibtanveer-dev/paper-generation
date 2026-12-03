@@ -3,6 +3,7 @@ import { createContext } from "react";
 export interface PaperQuestion {
   id?: string;
   statement?: string;
+  alternatives?: string[];
 }
 
 export interface ParaphraseStanzaQuestion extends PaperQuestion {
@@ -66,6 +67,7 @@ export interface Paper {
   title: string;
   marks: string;
   time: string;
+  isUrdu?: boolean;
   sections: PaperSection[];
 }
 

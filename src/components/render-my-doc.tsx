@@ -30,6 +30,11 @@ import McqQuestion from "./renderers/mcq-question";
 import StanzaQuestion from "./renderers/stanza-question";
 import PassageQuestion from "./renderers/passage-based-question";
 
+export type Direction = {
+  alignment: "left" | "right";
+  bidirectional: boolean;
+};
+
 function isStanzaQuestion(
   question: PaperQuestion,
 ): question is ParaphraseStanzaQuestion {
@@ -52,7 +57,11 @@ function isPassageBasedQuestion(
   );
 }
 
-function renderBlock(block: PaperBlock, firstQuestionNumber: number) {
+function renderBlock(
+  block: PaperBlock,
+  firstQuestionNumber: number,
+  direction: Direction,
+) {
   const children: Array<Paragraph | Table> = [
     // new Paragraph({
     //   children: [new TextRun({ text: getBlockTitle(block), bold: true })],
@@ -63,7 +72,7 @@ function renderBlock(block: PaperBlock, firstQuestionNumber: number) {
   if (block.instruction || block.marks) {
     children.push(
       new Paragraph({
-        alignment: "left",
+        ...direction,
         children: [
           ...(block.instruction
             ? [new TextRun({ text: block.instruction })]
@@ -88,11 +97,13 @@ function renderBlock(block: PaperBlock, firstQuestionNumber: number) {
         children.push(ShortQuestion({ q: question, idx: questionNumber }));
         break;
       case "long-questions":
-        children.push(LongQuestion({ q: question, idx: questionNumber }));
+        children.push(...LongQuestion({ q: question, idx: questionNumber, direction }));
         break;
       case "stanza-questons":
         if (isStanzaQuestion(question)) {
-          children.push(...StanzaQuestion({ q: question, idx: questionNumber }));
+          children.push(
+            ...StanzaQuestion({ q: question, idx: questionNumber }),
+          );
         }
         break;
       case "passage-based-questions":
@@ -108,7 +119,7 @@ function renderBlock(block: PaperBlock, firstQuestionNumber: number) {
   return children;
 }
 
-function createPaperDocument(paper: Paper) {
+function createPaperDocument(paper: Paper, direction: Direction) {
   const children: Array<Paragraph | Table> = [
     new Paragraph({
       children: [
@@ -121,6 +132,7 @@ function createPaperDocument(paper: Paper) {
         }),
       ],
       heading: HeadingLevel.HEADING_1,
+      ...direction,
       alignment: "center",
     }),
     new Paragraph({ spacing: { after: 200 } }),
@@ -175,13 +187,14 @@ function createPaperDocument(paper: Paper) {
             ? [new TextRun({ text: `  (${section.marks} marks)`, bold: true })]
             : []),
         ],
+        ...direction,
         alignment: "center",
         spacing: { before: 300, after: 200 },
       }),
     );
 
     section.blocks.forEach((block) => {
-      children.push(...renderBlock(block, questionNumber));
+      children.push(...renderBlock(block, questionNumber, direction));
       questionNumber += block.questions.length;
     });
   });
@@ -249,12 +262,15 @@ const RenderMyDoc = () => {
     error: string | null;
   } | null>(null);
   const currentPreview = preview?.paper === paper ? preview : null;
+  const direction = paper.isUrdu
+    ? { alignment: "left" as const, bidirectional: true }
+    : { alignment: "left" as const, bidirectional: false };
 
   useEffect(() => {
     let cancelled = false;
 
     async function generatePreview() {
-      const generatedDoc = createPaperDocument(paper);
+      const generatedDoc = createPaperDocument(paper, direction);
       const blob = await Packer.toBlob(generatedDoc);
 
       if (cancelled || !previewRef.current) return;
@@ -286,7 +302,11 @@ const RenderMyDoc = () => {
     generatePreview().catch((error: unknown) => {
       if (cancelled) return;
       console.error("Could not generate the paper preview", error);
-      setPreview({ paper, doc: null, error: "Could not generate the preview. Please try again." });
+      setPreview({
+        paper,
+        doc: null,
+        error: "Could not generate the preview. Please try again.",
+      });
     });
 
     return () => {
@@ -303,7 +323,11 @@ const RenderMyDoc = () => {
       saveAs(blob, "question-paper.docx");
     } catch (error) {
       console.error("Could not download the question paper", error);
-      setPreview({ paper, doc, error: "Could not download the document. Please try again." });
+      setPreview({
+        paper,
+        doc,
+        error: "Could not download the document. Please try again.",
+      });
     }
   }
 

@@ -50,9 +50,26 @@ function PaperDetailsForm({
             className={fieldClassName}
           />
         </label>
+        <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:border-indigo-300 hover:bg-indigo-50">
+          <input
+            type="checkbox"
+            name="isUrdu"
+            id="isUrdu"
+            checked={paper.isUrdu ?? false}
+            onChange={(event) => {
+              const isUrdu = event.currentTarget.checked;
+              setPaper((currentPaper) => ({
+                ...currentPaper,
+                isUrdu,
+              }));
+            }}
+            className="h-4 w-4 cursor-pointer rounded border-slate-300 accent-indigo-600 focus:ring-2 focus:ring-indigo-500"
+          />
+          <span>Urdu</span>
+        </label>
       </div>
     </section>
   );
 }
 
-export default PaperDetailsForm
+export default PaperDetailsForm;

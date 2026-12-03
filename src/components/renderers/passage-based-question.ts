@@ -18,10 +18,11 @@ const PassageQuestion = ({
     (subQuestion, questionIndex) =>
       new Paragraph({
         children: [
-          new TextRun({ text: `${questionIndex + 1}) ${subQuestion}` }),
+          new TextRun({ rightToLeft: true, text: `${questionIndex + 1}) ${subQuestion}` }),
         ],
         indent: { start: 720 },
-        alignment: "left",
+        bidirectional: true,
+        alignment: "end",
         spacing: { after: 80 },
       }),
   ),

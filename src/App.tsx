@@ -6,7 +6,7 @@ import InsertForm from './components/insert-form'
 
 
 function App() {
-  const [tab, setTab] = useState("form")
+  const [tab, setTab] = useState("preview")
 
   function changeTab(){
     setTab((pre) => {

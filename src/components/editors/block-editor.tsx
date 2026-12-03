@@ -75,6 +75,16 @@ function BlockEditor({
           return { ...currentBlock, questions };
         }
 
+        if (currentBlock.type === "long-questions") {
+          const questions = [...currentBlock.questions];
+          if (questionForm?.mode === "edit") {
+            questions[questionForm.index] = question;
+          } else {
+            questions.push(question);
+          }
+          return { ...currentBlock, questions };
+        }
+
         const questions = [...currentBlock.questions];
         const nonMcqQuestion: PaperQuestion = {
           id: question.id,
@@ -213,6 +223,10 @@ function BlockEditor({
                   <span className="mr-2 font-semibold text-slate-400">
                     {questionIndex + 1}.
                   </span>
+                  {block.type === "long-questions" &&
+                    question.alternatives &&
+                    question.alternatives.length > 0 &&
+                    "(a) "}
                   {block.type === "passage-based-questions" ? (
                     <span className="whitespace-pre-wrap">
                       {question.statement}
@@ -293,6 +307,26 @@ function BlockEditor({
                     </ol>
                   )
               }
+              {block.type === "long-questions" &&
+                question.alternatives &&
+                question.alternatives.length > 0 && (
+                  <div className="mt-3 space-y-2">
+                    {question.alternatives.map((alternative, index) => (
+                      <div
+                        key={`${question.id ?? questionIndex}-alternative-${index}`}
+                        className="rounded border border-slate-200 bg-white px-3 py-2"
+                      >
+                        <span className="mr-2 block text-center font-semibold text-slate-500">
+                          OR
+                        </span>
+                        <span className="mr-2 font-semibold text-slate-400">
+                          {String.fromCharCode(98 + index)}.
+                        </span>
+                        {alternative}
+                      </div>
+                    ))}
+                  </div>
+                )}
               {questionForm?.mode === "edit" &&
                 questionForm.index === questionIndex && (
                   <QuestionForm

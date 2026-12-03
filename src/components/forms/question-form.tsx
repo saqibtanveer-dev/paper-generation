@@ -38,6 +38,10 @@ function QuestionForm({
       : [""],
   );
 
+  const [alternativeQuestions, setAlternativeQuestions] = useState<string[]>(
+    initialQuestion?.alternatives ? [...initialQuestion.alternatives] : [],
+  );
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const trimmedStatement = statement.trim();
@@ -47,6 +51,25 @@ function QuestionForm({
           ? "Enter the passage text."
           : "Enter the question statement.",
       );
+      return;
+    }
+
+    if (blockType === "long-questions") {
+      const trimmedAlternativeQuestions = alternativeQuestions.map((question) =>
+        question.trim(),
+      );
+      if (trimmedAlternativeQuestions.some((question) => !question)) {
+        setError("Fill in each alternative question or remove it.");
+        return;
+      }
+
+      onSave({
+        id: initialQuestion?.id ?? createId(),
+        statement: trimmedStatement,
+        ...(trimmedAlternativeQuestions.length > 0
+          ? { alternatives: trimmedAlternativeQuestions }
+          : {}),
+      });
       return;
     }
 
@@ -110,7 +133,11 @@ function QuestionForm({
       className="mt-4 space-y-3 rounded-lg border border-indigo-200 bg-indigo-50/50 p-4"
     >
       <label className="block text-sm font-medium text-slate-700">
-        {blockType === "passage-based-questions" ? "Passage text" : "Question"}
+        {blockType === "passage-based-questions"
+          ? "Passage text"
+          : blockType === "long-questions"
+            ? "Question / first choice"
+            : "Question"}
         <textarea
           autoFocus
           rows={blockType === "passage-based-questions" ? 6 : 2}
@@ -122,7 +149,9 @@ function QuestionForm({
           placeholder={
             blockType === "passage-based-questions"
               ? "Paste or write the passage students will read"
-              : "Write the question"
+              : blockType === "long-questions"
+                ? "Write the question; add another choice below to show OR"
+                : "Write the question"
           }
           className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-indigo-500 focus:ring-3 focus:ring-indigo-100"
         />
@@ -319,6 +348,68 @@ function QuestionForm({
             className="rounded-lg border border-indigo-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-indigo-200"
           >
             + Add question
+          </button>
+        </fieldset>
+      )}
+
+      {blockType === "long-questions" && (
+        <fieldset className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
+          <legend className="px-1 text-sm font-semibold text-slate-800">
+            Alternative choices (optional)
+          </legend>
+          <p className="text-sm text-slate-500">
+            The question above is the first choice. Add another choice to show
+            an OR option in the paper.
+          </p>
+          {alternativeQuestions.map((question, index) => (
+            <div
+              key={index}
+              className="rounded-lg border border-slate-200 bg-white p-3"
+            >
+              <label
+                htmlFor={`long-question-${index}`}
+                className="mb-1.5 block text-sm font-medium text-slate-700"
+              >
+                Alternative choice {index + 2}
+              </label>
+              <button
+                type="button"
+                onClick={() => {
+                  setAlternativeQuestions((questions) =>
+                    questions.filter((_, cIdx) => index !== cIdx),
+                  );
+                }}
+                className="mb-2 inline-flex items-center rounded-md border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-600 transition hover:border-red-300 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-200"
+              >
+                Remove
+              </button>
+              <textarea
+                id={`long-question-${index}`}
+                rows={3}
+                value={question}
+                onChange={(event) => {
+                  const value = event.currentTarget.value;
+                  setError("");
+                  setAlternativeQuestions((questions) =>
+                    questions.map((currentQuestion, questionIndex) =>
+                      questionIndex === index ? value : currentQuestion,
+                    ),
+                  );
+                }}
+                placeholder="Write the alternative question"
+                className="w-full resize-y rounded-lg border border-slate-300 px-3.5 py-3 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-indigo-500 focus:ring-3 focus:ring-indigo-100"
+              />
+            </div>
+          ))}
+          <button
+            type="button"
+            onClick={() => {
+              setError("");
+              setAlternativeQuestions((questions) => [...questions, ""]);
+            }}
+            className="rounded-lg border border-indigo-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+          >
+            + Add OR choice
           </button>
         </fieldset>
       )}
