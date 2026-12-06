@@ -91,10 +91,10 @@ function renderBlock(
 
     switch (block.type) {
       case "mcq-questions":
-        children.push(...McqQuestion({ q: question, idx: questionNumber }));
+        children.push(...McqQuestion({ q: question, idx: questionNumber, direction }));
         break;
       case "short-questions":
-        children.push(ShortQuestion({ q: question, idx: questionNumber }));
+        children.push(ShortQuestion({ q: question, idx: questionNumber, direction}));
         break;
       case "long-questions":
         children.push(...LongQuestion({ q: question, idx: questionNumber, direction }));
@@ -109,7 +109,7 @@ function renderBlock(
       case "passage-based-questions":
         if (isPassageBasedQuestion(question)) {
           children.push(
-            ...PassageQuestion({ q: question, idx: questionNumber }),
+            ...PassageQuestion({ q: question, idx: questionNumber, direction }),
           );
         }
         break;
