@@ -63,7 +63,7 @@ export function equationConverter(
       } catch (error) {
         console.error("Equation conversion failed:", error);
 
-        throw new Error(`Invalid equation: ${latex}`);
+        throw new Error(`Invalid equation: ${latex}`, { cause: error });
       }
     }
 

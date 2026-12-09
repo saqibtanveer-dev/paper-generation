@@ -262,14 +262,13 @@ const RenderMyDoc = () => {
     error: string | null;
   } | null>(null);
   const currentPreview = preview?.paper === paper ? preview : null;
-  const direction = paper.isUrdu
-    ? { alignment: "left" as const, bidirectional: true }
-    : { alignment: "left" as const, bidirectional: false };
-
   useEffect(() => {
     let cancelled = false;
 
     async function generatePreview() {
+      const direction = paper.isUrdu
+        ? { alignment: "left" as const, bidirectional: true }
+        : { alignment: "left" as const, bidirectional: false };
       const generatedDoc = createPaperDocument(paper, direction);
       const blob = await Packer.toBlob(generatedDoc);
 
