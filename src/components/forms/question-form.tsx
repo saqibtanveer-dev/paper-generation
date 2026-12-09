@@ -39,7 +39,10 @@ function QuestionForm({
   );
 
   const [alternativeQuestions, setAlternativeQuestions] = useState<string[]>(
-    initialQuestion?.alternatives ? [...initialQuestion.alternatives] : [],
+    initialQuestion?.parts ? [...initialQuestion.parts] : [],
+  );
+  const [choiceBetween, setChoiceBetween] = useState(
+    initialQuestion?.choiceBwParts ?? false,
   );
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -66,8 +69,9 @@ function QuestionForm({
       onSave({
         id: initialQuestion?.id ?? createId(),
         statement: trimmedStatement,
+        choiceBwParts: choiceBetween,
         ...(trimmedAlternativeQuestions.length > 0
-          ? { alternatives: trimmedAlternativeQuestions }
+          ? { parts: trimmedAlternativeQuestions }
           : {}),
       });
       return;
@@ -358,8 +362,8 @@ function QuestionForm({
             Alternative choices (optional)
           </legend>
           <p className="text-sm text-slate-500">
-            The question above is the first choice. Add another choice to show
-            an OR option in the paper.
+            The question above is the first part. Add another choice to show
+            another part and check choice between to have OR option in the paper.
           </p>
           {alternativeQuestions.map((question, index) => (
             <div
@@ -370,7 +374,7 @@ function QuestionForm({
                 htmlFor={`long-question-${index}`}
                 className="mb-1.5 block text-sm font-medium text-slate-700"
               >
-                Alternative choice {index + 2}
+                Part {index + 2}
               </label>
               <button
                 type="button"
@@ -409,8 +413,23 @@ function QuestionForm({
             }}
             className="rounded-lg border border-indigo-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-indigo-200"
           >
-            + Add OR choice
+            + Add Part
           </button>
+          <label
+            htmlFor="choiceBetween"
+            className="flex items-center gap-2 text-sm text-slate-700"
+          >
+            <input
+              type="checkbox"
+              name="choiceBetween"
+              id="choiceBetween"
+              checked={choiceBetween}
+              onChange={(event) =>
+                setChoiceBetween(event.currentTarget.checked)
+              }
+            />
+            Show OR between parts
+          </label>
         </fieldset>
       )}
 

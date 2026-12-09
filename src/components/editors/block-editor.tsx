@@ -224,8 +224,8 @@ function BlockEditor({
                     {questionIndex + 1}.
                   </span>
                   {block.type === "long-questions" &&
-                    question.alternatives &&
-                    question.alternatives.length > 0 &&
+                    question.parts &&
+                    question.parts.length > 0 &&
                     "(a) "}
                   {block.type === "passage-based-questions" ? (
                     <span className="whitespace-pre-wrap">
@@ -308,21 +308,23 @@ function BlockEditor({
                   )
               }
               {block.type === "long-questions" &&
-                question.alternatives &&
-                question.alternatives.length > 0 && (
+                question.parts &&
+                question.parts.length > 0 && (
                   <div className="mt-3 space-y-2">
-                    {question.alternatives.map((alternative, index) => (
+                    {question.parts.map((part, index) => (
                       <div
-                        key={`${question.id ?? questionIndex}-alternative-${index}`}
-                        className="rounded border border-slate-200 bg-white px-3 py-2"
+                        key={`${question.id ?? questionIndex}-part-${index}`}
+                        className="rounded border border-slate-200 bg-white px-3 py-2 text-left"
                       >
-                        <span className="mr-2 block text-center font-semibold text-slate-500">
-                          OR
-                        </span>
+                        {question.choiceBwParts && (
+                          <span className="mr-2 block text-center font-semibold text-slate-500">
+                            OR
+                          </span>
+                        )}
                         <span className="mr-2 font-semibold text-slate-400">
                           {String.fromCharCode(98 + index)}.
                         </span>
-                        {alternative}
+                        {part}
                       </div>
                     ))}
                   </div>

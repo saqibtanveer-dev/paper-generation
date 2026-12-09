@@ -3,7 +3,8 @@ import { createContext } from "react";
 export interface PaperQuestion {
   id?: string;
   statement?: string;
-  alternatives?: string[];
+  parts?: string[];
+  choiceBwParts?: boolean;
 }
 
 export interface ParaphraseStanzaQuestion extends PaperQuestion {

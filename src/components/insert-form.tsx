@@ -1,8 +1,7 @@
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import type {
   McqPaperQuestion,
   ParaphraseStanzaQuestion,
-  Paper,
   PaperBlock,
   PaperQuestion,
   PaperSection,

@@ -4,7 +4,6 @@ import type { Direction } from "../render-my-doc";
 
 const PassageQuestion = ({
   q,
-  idx,
   direction
 }: {
   q: PassageBasedQuestions;
