@@ -91,13 +91,19 @@ function renderBlock(
 
     switch (block.type) {
       case "mcq-questions":
-        children.push(...McqQuestion({ q: question, idx: questionNumber, direction }));
+        children.push(
+          ...McqQuestion({ q: question, idx: questionNumber, direction }),
+        );
         break;
       case "short-questions":
-        children.push(ShortQuestion({ q: question, idx: questionNumber, direction}));
+        children.push(
+          ShortQuestion({ q: question, idx: questionNumber, direction }),
+        );
         break;
       case "long-questions":
-        children.push(...LongQuestion({ q: question, idx: questionNumber, direction }));
+        children.push(
+          ...LongQuestion({ q: question, idx: questionNumber, direction }),
+        );
         break;
       case "stanza-questons":
         if (isStanzaQuestion(question)) {
@@ -173,10 +179,12 @@ function createPaperDocument(paper: Paper, direction: Direction) {
   ];
 
   let questionNumber = 0;
+  let questionNumberInSequece = 0;
 
-  paper.sections.forEach((section) => {
+  paper.sections.forEach((section, secIdx) => {
     children.push(
       new Paragraph({
+        pageBreakBefore: secIdx === 1 ? true : false,
         children: [
           new TextRun({
             text: section.title,
@@ -194,8 +202,10 @@ function createPaperDocument(paper: Paper, direction: Direction) {
     );
 
     section.blocks.forEach((block) => {
+      if (block.type === "long-questions")
+        questionNumber += questionNumberInSequece;
       children.push(...renderBlock(block, questionNumber, direction));
-      questionNumber += block.questions.length;
+      questionNumberInSequece++;
     });
   });
 

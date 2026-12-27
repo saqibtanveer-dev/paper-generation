@@ -5,6 +5,7 @@ export interface PaperQuestion {
   statement?: string;
   parts?: string[];
   choiceBwParts?: boolean;
+  waterMark?: string;
 }
 
 export interface ParaphraseStanzaQuestion extends PaperQuestion {
@@ -70,6 +71,7 @@ export interface Paper {
   time: string;
   isUrdu?: boolean;
   sections: PaperSection[];
+  waterMark: string;
 }
 
 export interface PaperContextType {

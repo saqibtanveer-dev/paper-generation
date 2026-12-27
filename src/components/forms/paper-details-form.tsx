@@ -8,7 +8,7 @@ function PaperDetailsForm({
   paper: Paper;
   setPaper: React.Dispatch<React.SetStateAction<Paper>>;
 }) {
-  function updateField(field: "title" | "time" | "marks", value: string) {
+  function updateField(field: "title" | "time" | "marks" | "waterMark", value: string) {
     setPaper((currentPaper) => ({ ...currentPaper, [field]: value }));
   }
 
@@ -26,6 +26,9 @@ function PaperDetailsForm({
             placeholder="Enter paper title"
             className={fieldClassName}
           />
+        </label>
+        <label htmlFor="">
+          <input type="text" placeholder="FAITH HORIZON" value={paper.waterMark} onChange={e => updateField("waterMark", e.currentTarget.value )} />
         </label>
         <label className="block text-sm font-medium text-slate-700">
           Time

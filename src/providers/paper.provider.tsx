@@ -173,6 +173,7 @@ export default function PaperProvider({
       ],
       marks: "12",
       time: "1 hour",
+      waterMark: "FAITH HORIZON",
     },
   });
   return (
