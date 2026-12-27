@@ -107,69 +107,69 @@ export default function PaperProvider({
     initialValue: {
       title: "Class 9 Physics - Sample Paper",
       sections: [
-        {
-          title: "SECTION A",
-          blocks: [
-            {
-              type: "mcq-questions",
-              marks: "3",
-              instruction: "Attempt all questions. Each question carries 1 mark.",
-              questions: [
-                {
-                  statement: "What is the SI unit of force?",
-                  options: ["Joule", "Newton", "Watt", "Pascal"],
-                },
-                {
-                  statement: "Which instrument measures electric current?",
-                  options: ["Voltmeter", "Ammeter", "Barometer", "Thermometer"],
-                },
-                {
-                  statement: "What type of image is formed by a plane mirror?",
-                  options: ["Real", "Virtual", "Inverted", "Magnified"],
-                },
-              ],
-            },
-          ],
-        },
-        {
-          title: "SECTION B",
-          blocks: [
-            {
-              type: "short-questions",
-              marks: "4",
-              instruction: "Attempt any two questions. Each carries 2 marks.",
-              questions: [
-                {
-                  statement: "Define speed and write its SI unit.",
-                },
-                {
-                  statement: "State one difference between mass and weight.",
-                },
-                {
-                  statement: "What is reflection of light?",
-                },
-              ],
-            },
-          ],
-        },
-        {
-          title: "SECTION C",
-          blocks: [
-            {
-              type: "long-questions",
-              marks: "5",
-              instruction: "Attempt any one question. It carries 5 marks.",
-              questions: [
-                {
-                  statement: "Explain the laws of reflection of light with a labelled diagram.",
-                },
-                {
-                  statement: "Describe how an electromagnet is made and give two uses.",
-                },
-              ],
-            },
-          ],
-        },
+        // {
+        //   title: "SECTION A",
+        //   blocks: [
+        //     {
+        //       type: "mcq-questions",
+        //       marks: "3",
+        //       instruction: "Attempt all questions. Each question carries 1 mark.",
+        //       questions: [
+        //         {
+        //           statement: "What is the SI unit of force?",
+        //           options: ["Joule", "Newton", "Watt", "Pascal"],
+        //         },
+        //         {
+        //           statement: "Which instrument measures electric current?",
+        //           options: ["Voltmeter", "Ammeter", "Barometer", "Thermometer"],
+        //         },
+        //         {
+        //           statement: "What type of image is formed by a plane mirror?",
+        //           options: ["Real", "Virtual", "Inverted", "Magnified"],
+        //         },
+        //       ],
+        //     },
+        //   ],
+        // },
+        // {
+        //   title: "SECTION B",
+        //   blocks: [
+        //     {
+        //       type: "short-questions",
+        //       marks: "4",
+        //       instruction: "Attempt any two questions. Each carries 2 marks.",
+        //       questions: [
+        //         {
+        //           statement: "Define speed and write its SI unit.",
+        //         },
+        //         {
+        //           statement: "State one difference between mass and weight.",
+        //         },
+        //         {
+        //           statement: "What is reflection of light?",
+        //         },
+        //       ],
+        //     },
+        //   ],
+        // },
+        // {
+        //   title: "SECTION C",
+        //   blocks: [
+        //     {
+        //       type: "long-questions",
+        //       marks: "5",
+        //       instruction: "Attempt any one question. It carries 5 marks.",
+        //       questions: [
+        //         {
+        //           statement: "Explain the laws of reflection of light with a labelled diagram.",
+        //         },
+        //         {
+        //           statement: "Describe how an electromagnet is made and give two uses.",
+        //         },
+        //       ],
+        //     },
+        //   ],
+        // },
       ],
       marks: "12",
       time: "1 hour",

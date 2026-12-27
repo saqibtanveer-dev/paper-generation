@@ -26,9 +26,6 @@ export function useLocalStorage<T>({
   });
 
   useEffect(() => {
-    // console.log("going to store: ", initialValue)
-    // window.localStorage.setItem(key, JSON.stringify(initialValue))
-    // console.log("we stored: ", initialValue)
     try {
       const serialized = JSON.stringify(state);
       if (serialized === undefined) {
